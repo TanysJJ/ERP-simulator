@@ -169,13 +169,13 @@
             {
               "ID": "FromRepo",
               "Value": {
-                "StringValue": "wharehouses/JSON-ISA95-181549.json (almacenes WorkCenters, recepción EVT-001, transferencias EVT-003 y EVT-005); sql/seeds.sql (códigos de artículo y BOM)."
+                "StringValue": "warehouses/prueba_funcional_mrp_almacenes.md (stock por almacén WH-PROD, WH-CENT y WH-QUAR, y cuáles están habilitados con include_in_mrp); sql/seeds.sql (códigos de artículo)."
               }
             },
             {
               "ID": "NotInRepo",
               "Value": {
-                "StringValue": "SafetyStock por artículo (Item_Master no tiene filas) y CostoTraslado/TiempoTraslado (tabla propuesta Warehouse_Route). Se reciben en AgentConfig.Parametros."
+                "StringValue": "SafetyStock por artículo (Item_Master no tiene filas) y CostoTraslado/TiempoTraslado de cada ruta (tabla propuesta Warehouse_Route). Se reciben en AgentConfig.Parametros."
               }
             },
             {
@@ -194,44 +194,56 @@
     "Tema": "Item Master",
     "Agente": "Warehouse Transfer Planner",
     "Datos": {
-      "ISA95": "wharehouses/JSON-ISA95-181549.json",
+      "Stock": "warehouses/prueba_funcional_mrp_almacenes.md",
       "Seeds": "sql/seeds.sql"
     },
     "Parametros": {
-      "SafetyStock": 10,
-      "CostoTraslado": 10,
-      "TiempoTraslado": 15,
+      "SafetyStock": 2,
       "PesoTiempo": 0,
-      "RespetarSafetyDestino": true
+      "RespetarSafetyDestino": true,
+      "Rutas": [
+        {
+          "AlmacenOrigen": "WH-CENT",
+          "AlmacenDestino": "WH-PROD",
+          "TiempoTraslado": 15,
+          "CostoTraslado": 10
+        },
+        {
+          "AlmacenOrigen": "WH-PROD",
+          "AlmacenDestino": "WH-CENT",
+          "TiempoTraslado": 15,
+          "CostoTraslado": 10
+        }
+      ]
     },
     "Solicitud": {
       "ItemCode": "SSD001",
-      "AlmacenSolicitante": "WC_TESTING_01",
-      "Cantidad": 30
+      "AlmacenSolicitante": "WH-PROD",
+      "Cantidad": 5
     },
     "ResultadoEsperado": {
       "Accion": "APROBAR_PLAN",
       "EstadoPlan": "PLAN_OPTIMO",
-      "CostoTotal": 20,
-      "TiempoTotal": 30,
-      "Movimientos": 2,
-      "CostoOptimoAStar": 20.0,
-      "CostoOptimoUCS": 20.0,
+      "CostoTotal": 10,
+      "TiempoTotal": 15,
+      "Movimientos": 1,
+      "CostoOptimoAStar": 10.0,
+      "CostoOptimoUCS": 10.0,
       "StockInicial": {
-        "WC_WAREHOUSE_01": 80,
-        "WC_ASSEMBLY_01": 20,
-        "WC_TESTING_01": 0
+        "WH-PROD": 0,
+        "WH-CENT": 15,
+        "WH-QUAR": 0
+      },
+      "Activos": {
+        "WH-PROD": true,
+        "WH-CENT": true,
+        "WH-QUAR": false
       },
       "Pasos": [
         {
-          "AlmacenOrigen": "WC_WAREHOUSE_01",
-          "AlmacenDestino": "WC_ASSEMBLY_01",
-          "Cantidad": 40
-        },
-        {
-          "AlmacenOrigen": "WC_ASSEMBLY_01",
-          "AlmacenDestino": "WC_TESTING_01",
-          "Cantidad": 40
+          "AlmacenOrigen": "WH-CENT",
+          "AlmacenDestino": "WH-PROD",
+          "Cantidad": 7
         }
       ]
     }
